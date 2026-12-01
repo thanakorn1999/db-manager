@@ -104,7 +104,7 @@ cmake --build build --config Release; if ($?) { build\Release\db-manager.exe }
 
 Every push builds on GitHub Actions (`.github/workflows/windows.yml`). Open the run under **Actions**, download the `db-manager-windows-x64` artifact (needs a GitHub login), unzip it and run `db-manager.exe`.
 
-- Keep the whole folder: the exe needs the DLLs and `platforms/` next to it.
+- Keep the whole folder: the exe needs the DLLs and `platforms/` next to it (the MSVC runtime is included, no VC++ Redistributable needed).
 - The exe isn't signed, so SmartScreen warns: **More info → Run anyway**.
 - Missing `VCRUNTIME140.dll` / `MSVCP140.dll`: install the *Microsoft Visual C++ Redistributable (x64)*.
 

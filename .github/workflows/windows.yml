@@ -37,6 +37,12 @@ jobs:
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
       - run: build\vcpkg_installed\x64-windows\tools\Qt6\bin\windeployqt.exe build\Release\db-manager.exe
+      # app-local MSVC runtime (vcruntime140.dll, msvcp140.dll…): a PC without the VC++ Redistributable can't start the exe otherwise
+      - run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $crt = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" | Sort-Object FullName | Select-Object -Last 1
+          Copy-Item "$($crt.FullName)\*.dll" build\Release
+          Get-ChildItem build\Release\*.dll | Where-Object Name -like 'vcruntime*' | ForEach-Object Name
 
       - uses: actions/upload-artifact@v7
         with:
